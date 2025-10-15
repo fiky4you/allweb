@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DINN STR REAL</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  /* Variabel CSS untuk pengelolaan warna */
+  :root {
+    /* --- PERUBAHAN WARNA UNGU DIMULAI DI SINI (Disesuaikan dengan gambar) --- */
+    --color-primary: #8a2be2; /* Biru Keunguan (Ungu Cerah/Violet) */
+    --color-primary-light: #b366ff; /* Ungu Lavender Lebih Cerah */
+    /* --- PERUBAHAN WARNA UNGU BERAKHIR DI SINI --- */
+
+    --color-background-dark: #121212; /* Hampir Hitam */
+    --color-card-background: #1e1e1e; /* Abu-abu Gelap untuk kotak */
+    --color-text-light: #e0e0e0; /* Teks terang */
+    --color-text-placeholder: #a0a0a0;
+    --color-shadow: rgba(0, 0, 0, 0.4);
+    --color-error: #e74c3c;
+    /* Ubah warna sukses menjadi ungu yang lebih lembut agar seragam dengan tema */
+    --color-success: #b366ff; 
+  }
+
+  /* Reset dan Font */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Roboto', sans-serif;
+    
+    /* --- PENGATURAN LATAR BELAKANG DEFAULT (Akan diganti oleh JavaScript) --- */
+    background-color: var(--color-background-dark); 
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat; 
+    background-attachment: fixed; 
+    /* --- AKHIR PENGATURAN LATAR BELAKANG DEFAULT --- */
+    
+    display: flex;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--color-text-light); 
+  }
+  
+  /* Untuk membuat kotak login/nomor telepon lebih menonjol di atas gambar latar belakang */
+  .container {
+    background-color: rgba(30, 30, 30, 0.95); /* Sedikit transparan untuk melihat latar */
+    padding: 45px;
+    border-radius: 10px;
+    /* Efek Neon Shadow UNGU */
+    box-shadow: 0 0 15px rgba(138, 43, 226, 0.6), 0 0 30px rgba(138, 43, 226, 0.2); 
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+    position: relative; /* Untuk menempatkan ikon di dalamnya */
+  }
+
+  h2 {
+    color: var(--color-primary-light);
+    margin-bottom: 30px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Styling Input */
+  .input-group {
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  input[type="text"], input[type="password"], input[type="tel"] {
+    width: 100%;
+    padding: 14px 15px;
+    margin-top: 5px;
+    border: 1px solid #444444; 
+    background-color: #2a2a2a; 
+    color: var(--color-text-light);
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  
+  input::placeholder {
+    color: var(--color-text-placeholder);
+  }
+
+  input[type="text"]:focus, input[type="password"]:focus, input[type="tel"]:focus {
+    border-color: var(--color-primary);
+    /* Neon glow saat fokus */
+    box-shadow: 0 0 8px rgba(138, 43, 226, 0.8);
+    outline: none;
+  }
+  
+  /* Styling Tombol Utama */
+  button.primary-btn {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    border: none;
+    padding: 15px 25px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 17px;
+    font-weight: 700;
+    width: 100%;
+    margin-top: 20px;
+    transition: background-color 0.3s, transform 0.1s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  button.primary-btn:hover {
+    background-color: var(--color-primary-light);
+    box-shadow: 0 2px 10px rgba(138, 43, 226, 0.5); 
+  }
+  
+  button.primary-btn:active {
+    transform: translateY(1px);
+  }
+
+  /* Styling Tombol Opsi Background */
+  #bgFileTrigger {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-primary);
+    transition: color 0.3s;
+    z-index: 10; /* Pastikan di atas elemen lain */
+  }
+  
+  #bgFileTrigger .material-icons {
+    font-size: 28px;
+    /* Mengubah shadow ikon menjadi ungu cerah */
+    text-shadow: 0 0 5px rgba(138, 43, 226, 0.8);
+  }
+  
+  #bgFileTrigger:hover {
+    color: var(--color-primary-light);
+  }
+  
+  /* Input file disembunyikan */
+  #bgFileInput {
+    display: none;
+  }
+  
+  #errorMsg, #validationMsg {
+    margin-top: 15px;
+    font-weight: 400;
+  }
+  
+  #errorMsg {
+    color: var(--color-error);
+  }
+  
+  #validationMsg {
+    /* Menggunakan warna ungu untuk pesan sukses */
+    color: var(--color-success); 
+  }
+  
+</style>
+</head>
+<body>
+  
+  <input type="file" id="bgFileInput" accept="image/*">
+  
+  <button id="bgFileTrigger" onclick="document.getElementById('bgFileInput').click()" title="Ubah Gambar Latar">
+      <span class="material-icons">wallpaper</span>
+  </button>
+  
+  <div class="container" id="loginBox">
+    <h2>UNBAN BY DINN STR</h2>
+    <div class="input-group">
+      <input type="text" id="username" placeholder="Nama Pengguna" autocomplete="username" />
+    </div>
+    <div class="input-group">
+      <input type="password" id="password" placeholder="Kata Sandi" autocomplete="current-password" />
+    </div>
+    <button class="primary-btn" onclick="login()">Masuk</button>
+    <p id="errorMsg"></p>
+  </div>
+
+  <div class="container" id="numberInputBox" style="display:none;">
+    <h2>Masukkan Nomor Telepon</h2>
+    <p style="margin-bottom: 20px; color: var(--color-text-placeholder);">Nomor harus berawalan 62</p>
+    <div class="input-group">
+      <input type="tel" id="phoneNumber" placeholder="Contoh: 62812..." />
+    </div>
+    <button class="primary-btn" onclick="validateAndSubmitNumber()">Submit Nomor</button>
+    <p id="validationMsg"></p>
+  </div>
+
+<script>
+  // Data login yang valid
+  const validUsername = "admin";
+  const validPassword = "123";
+
+  // Elemen DOM
+  const body = document.body;
+  const bgFileInput = document.getElementById('bgFileInput');
+  const errorMsg = document.getElementById('errorMsg');
+  const validationMsg = document.getElementById('validationMsg');
+  
+  // 1. Fungsi Login
+  function login() {
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value;
+
+    errorMsg.textContent = ""; // Bersihkan pesan error
+
+    if (username === validUsername && password === validPassword) {
+      // Login berhasil
+      document.getElementById('loginBox').style.display = 'none';
+      document.getElementById('numberInputBox').style.display = 'block';
+      document.getElementById('phoneNumber').focus();
+    } else {
+      // Login gagal
+      errorMsg.textContent = "Nama pengguna atau kata sandi salah!";
+      usernameInput.focus(); 
+    }
+  }
+  
+  // 2. Fungsi Validasi dan Submit Nomor Telepon + Kirim Email (via mailto:)
+  function validateAndSubmitNumber() {
+    const numberInput = document.getElementById('phoneNumber');
+    // Hapus spasi dan tanda hubung
+    const phoneNumber = numberInput.value.trim().replace(/[\s-]/g, '');
+
+    validationMsg.textContent = ""; // Bersihkan pesan validasi
+
+    // Cek apakah nomor berawalan '62'
+    if (phoneNumber.startsWith('62') && phoneNumber.length > 7) { // Menambahkan sedikit validasi panjang
+        
+      // --- Logika untuk Mempersiapkan dan Mengirim Email (mailto:) ---
+      const recipient = "support@support.whatsapp.com";
+      const subject = "Bonjour WhatsApp, nous souhaitons restaurer WhatsApp qui a été bloqué sans raison";
+      
+      // Menggunakan %0A untuk baris baru dalam body email
+      // Catatan: Gunakan backtick (`) untuk template string yang mendukung baris baru secara langsung
+      // dan gunakan ${variabel} untuk menyisipkan variabel.
+      const bodyText = `Bonjour support WhatsApp, nous utilisons l'application WhatsApp que nous aimons, ici nous voulons demander la récupération du compte WhatsApp qui a été bloqué par des personnes qui ne connaissent aucune honte, ce qui m'empêche d'utiliser mon compte WhatsApp car il a été bloqué, à cause de cela mes activités sur WhatsApp ont été arrêtées en raison du blocage. Veuillez aider à récupérer le numéro de compte WhatsApp : +${phoneNumber}, j'espère que WhatsApp pourra bien répondre à ce que je vous ai dit, merci pour votre service WhatsApp`;
+      
+      // Mengkodekan Subjek dan Body agar aman di URL (termasuk baris baru)
+      const encodedSubject = encodeURIComponent(subject);
+      const encodedBody = encodeURIComponent(bodyText);
+      
+      // Membuat link mailto:
+      const mailtoLink = `mailto:${recipient}?subject=${encodedSubject}&body=${encodedBody}`;
+      
+      // Membuka link mailto. Ini akan membuka aplikasi email pengguna.
+      window.open(mailtoLink, '_self');
+      // -----------------------------------------------------------------
+
+      validationMsg.textContent = `Nomor ${phoneNumber} berhasil disubmit. Aplikasi email Anda telah dibuka untuk mengirim laporan.`;
+      validationMsg.style.color = 'var(--color-success)';
+      numberInput.value = ''; // Kosongkan input setelah submit
+      numberInput.focus();
+    } else {
+      // Nomor tidak valid
+      validationMsg.textContent = "Nomor ditolak. Harus berawalan 62 dan harus merupakan nomor yang lengkap!";
+      validationMsg.style.color = 'var(--color-error)';
+      numberInput.focus();
+    }
+  }
+  
+  // 3. Fungsi Mengubah Latar Belakang (Fitur Pilih Gambar)
+  function changeBackground(event) {
+    if (event.target.files && event.target.files[0]) {
+      const reader = new FileReader();
+
+      reader.onload = function(e) {
+        body.style.backgroundImage = `url('${e.target.result}')`;
+        body.style.backgroundSize = 'cover';
+        body.style.backgroundPosition = 'center';
+      };
+
+      reader.readAsDataURL(event.target.files[0]);
+    }
+  }
+
+  // 4. Tambahkan event listener ke input file
+  bgFileInput.addEventListener('change', changeBackground);
+  
+</script>
+</body>
+</html>
